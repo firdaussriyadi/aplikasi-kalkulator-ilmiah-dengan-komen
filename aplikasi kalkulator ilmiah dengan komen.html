@@ -1,0 +1,432 @@
+<!-- Deklarasi tipe dokumen HTML5 -->
+<!DOCTYPE html>
+<!-- Elemen root dengan atribut bahasa Indonesia -->
+<html lang="id">
+<head>
+  <!-- Metadata set karakter UTF-8 untuk mendukung karakter internasional -->
+  <meta charset="UTF-8" />
+  <!-- Viewport untuk responsive design di perangkat mobile -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Judul halaman yang muncul di tab browser -->
+  <title>Kalkulator Ilmiah</title>
+
+<!-- Mulai bagian CSS untuk styling -->
+<style>
+    /* Reset CSS dasar untuk semua elemen */
+    * {
+        box-sizing: border-box; /* Model box yang lebih intuitif */
+        margin: 0; /* Menghapus margin default */
+        padding: 0; /* Menghapus padding default */
+    }
+
+    /* Styling untuk body halaman */
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Stack font modern */
+        background-color: rgb(200, 221, 240); /* Warna biru muda untuk latar belakang */
+        min-height: 100vh; /* Minimum tinggi viewport penuh */
+        display: flex; /* Flexbox untuk layout */
+        justify-content: center; /* Pusatkan horizontal */
+        align-items: center; /* Pusatkan vertikal */
+        padding: 10px; /* Ruang padding di sekitar body */
+    }
+
+    /* Container utama kalkulator */
+    .kalkulator {
+        background-color: #ffffff; /* Latar belakang putih */
+        padding: 20px; /* Ruang dalam */
+        border-radius: 15px; /* Sudut membulat */
+        width: 100%; /* Lebar penuh container parent */
+        max-width: 340px; /* Lebar maksimum */
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1); /* Bayangan untuk efek kedalaman */
+    }
+
+    /* Input untuk menampilkan ekspresi matematika */
+    #ekspresi {
+        width: 100%; /* Lebar penuh */
+        height: 35px; /* Tinggi tetap */
+        font-size: 1em; /* Ukuran font standar */
+        border: 1px solid #d1d1d1; /* Border abu-abu terang */
+        border-radius: 6px; /* Sudut membulat */
+        padding: 8px; /* Ruang dalam */
+        text-align: right; /* Teks rata kanan */
+        margin-bottom: 8px; /* Jarak bawah */
+        background-color: #f8f9fa; /* Warna latar abu-abu sangat terang */
+        color: #495057; /* Warna teks abu-abu gelap */
+    }
+
+    /* Input utama untuk menampilkan angka/input/hasil */
+    #layar {
+        width: 100%; /* Lebar penuh */
+        height: 60px; /* Tinggi lebih besar dari ekspresi */
+        font-size: 2em; /* Ukuran font besar */
+        border: 1px solid #d1d1d1; /* Border abu-abu terang */
+        border-radius: 8px; /* Sudut membulat */
+        padding: 8px 12px; /* Ruang dalam horizontal lebih besar */
+        text-align: right; /* Teks rata kanan */
+        margin-bottom: 15px; /* Jarak bawah lebih besar */
+        background-color: #f8f9fa; /* Warna latar abu-abu sangat terang */
+        color: #212529; /* Warna teks hampir hitam */
+        font-weight: bold; /* Teks tebal */
+    }
+
+    /* Container untuk tombol-tombol kalkulator menggunakan grid */
+    .tombol {
+        display: grid; /* Layout grid */
+        grid-template-columns: repeat(4, 1fr); /* 4 kolom dengan lebar sama */
+        gap: 8px; /* Jarak antar tombol */
+    }
+
+    /* Styling dasar untuk semua tombol */
+    button {
+        height: 50px; /* Tinggi tombol */
+        font-size: 1.1em; /* Ukuran font sedikit lebih besar */
+        border: none; /* Tanpa border */
+        border-radius: 10px; /* Sudut membulat */
+        cursor: pointer; /* Kursor pointer saat hover */
+        transition: all 0.2s ease; /* Transisi halus untuk efek hover */
+        color: white; /* Warna teks putih */
+        font-weight: 500; /* Ketebalan font medium */
+    }
+
+    /* Efek saat tombol dihover */
+    button:hover {
+        transform: translateY(-2px); /* Bergerak sedikit ke atas */
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1); /* Bayangan saat hover */
+    }
+
+    /* Kelas untuk tombol fungsi khusus */
+    .fungsi {
+        background-color: #4dabf7; /* Warna biru terang */
+    }
+
+    /* Kelas untuk tombol angka */
+    .angka {
+        background-color: #74c0fc; /* Warna biru lebih terang */
+        color: #fff; /* Teks putih */
+    }
+
+    /* Kelas untuk tombol operator */
+    .operator {
+        background-color: #339af0; /* Warna biru */
+    }
+
+    /* Kelas untuk tombol sama dengan/hitung */
+    .hitung {
+        background-color: #22b8cf; /* Warna biru-hijau (cyan) */
+    }
+
+    /* Kelas untuk tombol hapus */
+    .hapus {
+        background-color: #ffa94d; /* Warna oranye */
+        color: #fff; /* Teks putih */
+    }
+
+    /* Kelas untuk tombol trigonometri */
+    .trigonometri {
+        background-color: #748ffc; /* Warna ungu-biru */
+        font-size: 0.9em; /* Ukuran font lebih kecil */
+    }
+    
+    /* Judul kalkulator */
+    .judul {
+        text-align: center; /* Teks terpusat */
+        color: #339af0; /* Warna biru */
+        margin-bottom: 10px; /* Jarak bawah */
+        font-size: 1.2em; /* Ukuran font sedang */
+        font-weight: bold; /* Teks tebal */
+    }
+</style>
+
+</head>
+<body>
+  <!-- Container utama kalkulator -->
+  <div class="kalkulator">
+
+    <!-- Judul kalkulator -->
+    <div class="judul">Kalkulator Ilmiah</div>
+
+    <!-- Input untuk menampilkan ekspresi matematika -->
+    <input type="text" id="ekspresi" readonly placeholder="Ekspresi"/>
+    <!-- Input utama untuk menampilkan angka dan hasil -->
+    <input type="text" id="layar" readonly placeholder="0"/>
+
+    <!-- Grid tombol kalkulator -->
+    <div class="tombol">
+      <!-- Tombol All Clear (menghapus semua) -->
+      <button onclick="hapusSemua()" class="hapus">AC</button>
+      <!-- Tombol backspace (menghapus satu karakter) -->
+      <button onclick="hapusSatu()" class="hapus">⌫</button>
+      <!-- Tombol operator modulus -->
+      <button onclick="pilihOperator('%')" class="operator">%</button>
+      <!-- Tombol operator pembagian -->
+      <button onclick="pilihOperator('/')" class="operator">/</button>
+      
+      <!-- Tombol angka 7, 8, 9 -->
+      <button onclick="tambahAngka('7')" class="angka">7</button>
+      <button onclick="tambahAngka('8')" class="angka">8</button>
+      <button onclick="tambahAngka('9')" class="angka">9</button>
+      <!-- Tombol operator perkalian -->
+      <button onclick="pilihOperator('*')" class="operator">×</button>
+
+      <!-- Tombol angka 4, 5, 6 -->
+      <button onclick="tambahAngka('4')" class="angka">4</button>
+      <button onclick="tambahAngka('5')" class="angka">5</button>
+      <button onclick="tambahAngka('6')" class="angka">6</button>
+      <!-- Tombol operator pengurangan -->
+      <button onclick="pilihOperator('-')" class="operator">-</button>
+
+      <!-- Tombol angka 1, 2, 3 -->
+      <button onclick="tambahAngka('1')" class="angka">1</button>
+      <button onclick="tambahAngka('2')" class="angka">2</button>
+      <button onclick="tambahAngka('3')" class="angka">3</button>
+      <!-- Tombol operator penambahan -->
+      <button onclick="pilihOperator('+')" class="operator">+</button>
+
+      <!-- Tombol sama dengan untuk menghitung hasil -->
+      <button onclick="hitung()" class="hitung">=</button>
+      <!-- Tombol angka 0 -->
+      <button onclick="tambahAngka('0')" class="angka">0</button>
+      <!-- Tombol titik desimal -->
+      <button onclick="tambahAngka('.')" class="angka">.</button>
+      <!-- Tombol akar kuadrat -->
+      <button onclick="hitungAkar()" class="fungsi">√</button>
+      
+      <!-- Tombol fungsi trigonometri: sin, cos, tan -->
+      <button onclick="hitungSin()" class="trigonometri">sin</button>
+      <button onclick="hitungCos()" class="trigonometri">cos</button>
+      <button onclick="hitungTan()" class="trigonometri">tan</button>
+      <!-- Tombol pangkat 2 -->
+      <button onclick="hitungPangkat()" class="fungsi">x²</button>
+    </div>
+
+  </div>
+
+  <!-- JavaScript untuk fungsi kalkulator -->
+  <script>
+    // Mendapatkan referensi ke elemen layar dan ekspresi
+    let layar = document.getElementById("layar");
+    let ekspresi = document.getElementById("ekspresi");
+    
+    // Variabel untuk menyimpan state kalkulator
+    let angkaPertama = ""; // Menyimpan angka pertama
+    let operator = ""; // Menyimpan operator yang dipilih
+    let angkaKedua = ""; // Menyimpan angka kedua
+    let ekspresiText = ""; // Menyimpan teks ekspresi yang ditampilkan
+
+    // Fungsi untuk memperbarui tampilan ekspresi
+    function updateEkspresi() {
+      ekspresi.value = ekspresiText;
+    }
+
+    // Fungsi untuk menambahkan angka ke input
+    function tambahAngka(angka) {
+      if (operator === "") {
+        // Jika belum ada operator, tambahkan ke angka pertama
+        angkaPertama = angkaPertama + angka;
+          // angkaPertama = angkaPertama + angka; berfungsi untuk:
+          // Membangun angka multi-digit dengan menggabungkan string
+          // Hanya berlaku ketika belum ada operator yang dipilih
+          // Mengakumulasi digit menjadi satu angka utuh
+          // misal angkaPertama = 5, angka = 3 maka angkaPertama = angkaPertama + angka = 5 + 3 = 53
+        layar.value = angkaPertama;
+        ekspresiText = angkaPertama;
+      } else {
+        // Jika sudah ada operator, tambahkan ke angka kedua
+        angkaKedua = angkaKedua + angka;
+        layar.value = angkaKedua;
+        ekspresiText = angkaPertama + " " + operator + " " + angkaKedua;
+      }
+      updateEkspresi();
+    }
+
+    // Fungsi untuk memilih operator
+    function pilihOperator(op) {
+        if (angkaPertama === "") return; // Keluar jika belum ada angka pertama
+        
+        // Jika operator sudah dipilih sebelumnya (operator tidak kosong dan angka kedua tidak kosong), hitung dulu
+        if (operator !== "" && angkaKedua !== "") {
+          hitung();
+        }
+        
+        //jika operator belum dipilih, maka lakukan di bawah ini
+        operator = op; //inisialisasi operator baru
+        //op adalah operator yang dipilih dari indeks pilihOperator
+        ekspresiText = angkaPertama + " " + operator;
+        //ekspresiText adalah teks yang menampilkan riwayat perhitungan
+        updateEkspresi();
+    }
+
+    // Fungsi untuk menghapus semua input (All Clear)
+    function hapusSemua() {
+      angkaPertama = "";
+      operator = "";
+      angkaKedua = "";
+      ekspresiText = "";
+      layar.value = "0";
+      updateEkspresi();
+    }
+
+    // Fungsi untuk menghapus satu karakter (Backspace)
+    function hapusSatu() {
+      if (operator === "") {
+        // Hapus dari angka pertama
+        angkaPertama = angkaPertama.slice(0, -1);
+        // slice(0, -1) menghapus karakter terakhir dari string. contoh Jika angkaPertama = "1234" maka hasilnya adalah "123". jika angkaPertama = "50" maka hasilnya adalah "5". Fitur ini akan menghapus karakter terakhir dari angkaPertama setiap kali fungsi ini dipanggil. Disebut juga backspace
+        layar.value = angkaPertama || "0";  //penjelasan sintaks ini adalah jika angkaPertama kosong, maka layar.value akan diisi dengan "0". Jika angkaPertama tidak kosong, maka layar.value akan diisi dengan nilai dari angkaPertama itu sendiri.
+        ekspresiText = angkaPertama; //perbarui ekspresiText dengan nilai terbaru dari angkaPertama
+      } else if (angkaKedua === "") { //jika angkakedua kosong maka 
+        operator = "";  //hapus operator 
+        ekspresiText = angkaPertama;  //dan hanya tampilkan angka pertama
+      } else {
+        //backspace dari angka kedua
+        angkaKedua = angkaKedua.slice(0, -1);
+        layar.value = angkaKedua || "0";
+        ekspresiText = angkaPertama + " " + operator + " " + angkaKedua;
+      }
+     
+      updateEkspresi();
+    }
+
+
+
+    // Fungsi untuk melakukan perhitungan
+    function hitung() {
+      if (angkaPertama === "" || angkaKedua === "" || operator === "") return;
+      
+      let hasil = 0;
+      const a = parseFloat(angkaPertama);
+      const b = parseFloat(angkaKedua);
+
+      // Validasi input angka
+      if (isNaN(a) || isNaN(b)) {
+        layar.value = "Error";
+        return;
+      }
+
+      //jika a dan b berupa angka, pilih operator di bawah ini
+      switch (operator) {
+        case "+":
+          hasil = a + b;
+          break;
+        case "-":
+          hasil = a - b;
+          break;
+        case "*":
+          hasil = a * b;
+          break;
+        case "/":
+          hasil = b !== 0 ? a / b : "Error"; // Cegah pembagian oleh nol
+          break;
+        case "%":
+          hasil = a % b; // Modulus
+          break;
+        default:
+          hasil = "Error";
+      }
+
+      // Tampilkan hasil
+      layar.value = hasil;
+      ekspresiText = angkaPertama + " " + operator + " " + angkaKedua + " =";
+      updateEkspresi();
+      
+      // Reset untuk operasi berikutnya
+      angkaPertama = hasil.toString();  //penjelasan sintaks ini adalah mengubah hasil perhitungan menjadi string dan menyimpannya kembali ke variabel angkaPertama. Hal ini memungkinkan pengguna untuk melanjutkan perhitungan dengan hasil sebelumnya sebagai angka pertama untuk operasi berikutnya.
+      operator = ""; //penjelasan sintaks ini adalah mengosongkan variabel operator setelah perhitungan selesai. Ini menandakan bahwa tidak ada operator yang sedang aktif, sehingga pengguna dapat memilih operator baru untuk perhitungan berikutnya.
+      angkaKedua = ""; //penjelasan sintaks ini adalah mengosongkan variabel angkaKedua setelah perhitungan selesai. Ini menandakan bahwa tidak ada angka kedua yang sedang aktif, sehingga pengguna dapat memasukkan angka kedua baru untuk perhitungan berikutnya.
+    }
+
+    // Fungsi untuk menghitung sinus (dalam derajat)
+    function hitungSin() {
+      const nilai = parseFloat(layar.value);
+      if (!isNaN(nilai)) {  
+        //isNaN adalah singkatan dari "Not-a-Number" (bukan angka). 
+        //isNAN = bukan angka. Maka !isNaN(nilai) = angka 
+         // jika nilai = bukan angka maka NaN = true (sintaks dijalankan). Jika nilai = angka maka NAN = false (sintaks tidak dijalankan)
+        
+        // Konversi derajat ke radian
+        const radian = nilai * (Math.PI / 180); // Konversi ke radian
+        const hasil = Math.sin(radian); //sin dalam javascript menggunakan radian
+        layar.value = hasil.toFixed(1); // Batasi hasil ke 1 desimal di belakang koma
+        ekspresiText = "sin(" + nilai + "°) =";
+        updateEkspresi();  //sintaks ini memanggil fungsi updateEkspresi() untuk memperbarui tampilan ekspresi pada layar kalkulator setelah perhitungan sinus dilakukan.
+        angkaPertama = hasil.toString(); //hasil dirubah ke string, dimasukkan ke angkaPertama agar bs dioperasikan dengan angka berikutnya. Hal ini dilakukan agar kontinuitas operasi terjadi.
+        operator = "";  //sintaks ini mengosongkan variabel operator setelah perhitungan selesai. Ini menandakan bahwa tidak ada operator yang sedang aktif, sehingga pengguna dapat memilih operator baru untuk perhitungan berikutnya.
+        angkaKedua = ""; //sintaks ini mengosongkan variabel angkaKedua setelah perhitungan selesai. Ini menandakan bahwa tidak ada angka kedua yang sedang aktif, sehingga pengguna dapat memasukkan angka kedua baru untuk perhitungan berikutnya.
+      }
+    }
+
+    // Fungsi untuk menghitung cosinus (dalam derajat)
+    function hitungCos() {
+      const nilai = parseFloat(layar.value);
+      if (!isNaN(nilai)) {
+        const radian = nilai * (Math.PI / 180); // Konversi ke radian
+        const hasil = Math.cos(radian);
+        layar.value = hasil.toFixed(1); // Batasi ke 6 desimal
+        ekspresiText = "cos(" + nilai + "°) =";
+        updateEkspresi();
+        angkaPertama = hasil.toString();
+        operator = "";
+        angkaKedua = "";
+      }
+    }
+
+    // Fungsi untuk menghitung tangen (dalam derajat)
+    function hitungTan() {
+      const nilai = parseFloat(layar.value);
+      if (!isNaN(nilai)) {
+        // Tangen 90° dan 270° tidak terdefinisi
+        if (nilai % 90 === 0 && nilai % 180 !== 0) { //mencari nilai sudut yang kelipatan 90 tapi bukan kelipatan 180 yaitu (sudut 90, 270, 450, dst) karena sudut tersebut akan bernilai tidak terdefinisi
+          layar.value = "Tidak terdefinisi";
+          ekspresiText = "tan(" + nilai + "°) =";
+          updateEkspresi();
+          return;
+        }
+        
+        //sintaks ini jika sudut bukan kelipatan 90 derajat maka akan dihitung nilai tangennya
+        const radian = nilai * (Math.PI / 180); // Konversi ke radian
+        const hasil = Math.tan(radian);
+        layar.value = hasil.toFixed(1); // Batasi ke 1 desimal
+        ekspresiText = "tan(" + nilai + "°) =";
+        updateEkspresi();
+        angkaPertama = hasil.toString(); //sintaks ini mengubah hasil perhitungan menjadi string dan menyimpannya kembali ke variabel angkaPertama. Hal ini memungkinkan pengguna untuk melanjutkan perhitungan dengan hasil sebelumnya sebagai angka pertama untuk operasi berikutnya.
+        operator = "";
+        angkaKedua = "";
+      }
+    }
+
+    // Fungsi untuk menghitung akar kuadrat
+    function hitungAkar() {
+      const nilai = parseFloat(layar.value);
+      if (!isNaN(nilai) && nilai >= 0) { // Hanya untuk angka non-negatif (nol dan positif)
+        //!isNaN(nilai) artinya nilai beneran, angka yang valid
+        const hasil = Math.sqrt(nilai);
+        layar.value = hasil;
+        ekspresiText = "√(" + nilai + ") =";
+        updateEkspresi();
+        angkaPertama = hasil.toString();
+        operator = "";
+        angkaKedua = "";
+      } else {
+        layar.value = "Error"; // Error untuk input negatif
+      }
+    }
+
+    // Fungsi untuk menghitung pangkat 2
+    function hitungPangkat() {
+      const nilai = parseFloat(layar.value);
+      if (!isNaN(nilai)) { 
+        const hasil = Math.pow(nilai, 2);
+        layar.value = hasil;
+        ekspresiText = "(" + nilai + ")² =";
+        updateEkspresi();
+        angkaPertama = hasil.toString();
+        operator = "";
+        angkaKedua = "";
+      }
+    }
+
+    // Inisialisasi layar dengan nilai 0 saat halaman dimuat
+    layar.value = "0";
+  </script>
+</body>
+</html>
